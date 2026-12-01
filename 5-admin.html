@@ -1,0 +1,134 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>شاشة العيادة (نموذج عرض) | عيادة ابتسامة</title><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg">
+<style>
+:root{--d1:#0b3b45;--d2:#13808f;--ac:#f4a261;--bg:#f3fafa;--bd:#d5ebec;--tx:#1b2a41;--mut:#4d5a72;--red:#a3231a;--grn:#14663a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.w{max-width:1000px;margin:auto;padding:0 18px}
+header{background:var(--d1);color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+header b{font-size:18px}header a{color:#fff;font-size:14px}
+.demo{background:#fff4e5;border-bottom:1px solid #f1d3a6;color:#6b3a00;font-size:14px;padding:8px 0;text-align:center}
+.btn{display:inline-block;border:0;border-radius:12px;padding:10px 18px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--d1);color:#fff}
+.btn.o{background:#fff;color:var(--d1);border:1.5px solid var(--bd)}
+.btn.g{background:#1d7a46}.btn.r{background:#fff;color:var(--red);border:1.5px solid #e3b4af}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.dy:focus-visible,.sl:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#login{max-width:380px;margin:50px auto;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:24px}
+#login h1{font-size:22px;margin-bottom:6px}
+#login input{width:100%;font-family:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--bd);border-radius:12px;margin:12px 0}
+.err{color:var(--red);font-weight:700;font-size:14px}
+.hint{color:var(--mut);font-size:14px}
+#app{display:none;padding:18px 0 40px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+.dy{flex:none;min-width:78px;border:1.5px solid var(--bd);background:#fff;border-radius:14px;padding:8px 10px;text-align:center;cursor:pointer;font-family:inherit;font-size:13px;color:var(--tx)}
+.dy b{display:block;font-size:15px;color:var(--d1)}
+.dy i{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+.dy[aria-pressed=true]{background:var(--d1);border-color:var(--d1);color:#fff}.dy[aria-pressed=true] b,.dy[aria-pressed=true] i{color:#fff}
+.dy.cl{background:#fbeceb}.dy[aria-pressed=true].cl{background:#7a2a24}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;align-items:start}
+.grid>*{min-width:0}
+.card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:16px}
+.card h2{font-size:18px;margin-bottom:10px}
+.ap{border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px;background:#fcfefe}
+.ap.x{opacity:.6;background:#f6f6f6}
+.ap .t{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.ap .tm{font-size:20px;font-weight:800;color:var(--d1);font-variant-numeric:tabular-nums}
+.badge{font-size:13px;border-radius:99px;padding:2px 10px;font-weight:700}
+.badge.a{background:#e3f4ea;color:var(--grn)}.badge.c{background:#fbeceb;color:var(--red)}
+.ap .d{font-size:15px;margin:4px 0 8px}.ap .d span{color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{padding:7px 14px;font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sl{border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:7px 2px;font-family:inherit;font-size:14px;color:var(--tx);cursor:pointer;font-variant-numeric:tabular-nums}
+.sl.bk{background:#e8f0fb;border-color:#b9cdee;color:#23447f;cursor:default}
+.sl.bl{background:#fbeceb;border-color:#e3b4af;color:var(--red);text-decoration:line-through}
+.empty{color:var(--mut);padding:14px 0}
+.mail{font-size:14px;background:#f7f7fa;border:1px dashed #b9b9c9;border-radius:12px;padding:10px;margin-top:10px;white-space:pre-wrap}
+dialog{border:0;border-radius:18px;padding:20px;max-width:420px;width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin-bottom:10px}dialog .slots{margin:10px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.slots{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><div class="w"><b>شاشة العيادة · عيادة ابتسامة</b><a href="book.html">صفحة المريض</a></div></header>
+<div class="demo">نسخة تجريبية ببيانات وهمية: الحجوزات محفوظة فعلًا في جدول جوجل شيت وبتظهر على أي جهاز. كلمة السر بتتراجع على السيرفر. لكل عيادة نسخة بحسابها وكلمة سر خاصة.</div>
+
+<div id="login"><h1>دخول العيادة</h1><p class="hint">كلمة السر التجريبية: <b>demo2026</b> (نسخة تجريبية)</p>
+<form id="lf"><label for="pw" class="hint">كلمة السر</label><input id="pw" type="password" autocomplete="off"><p class="err" id="le" role="alert" hidden>كلمة السر غلط.</p><button class="btn" type="submit" style="width:100%">دخول</button></form></div>
+
+<div id="app"><div class="w">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><label for="brs" style="font-weight:700">الفرع:</label><select id="brs" style="font-family:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--bd);background:#fff"></select><span class="hint" id="docn"></span></div>
+  <div class="days" id="days" role="group" aria-label="اختار اليوم"></div>
+  <div class="grid">
+    <section class="card"><h2 id="ttl">مواعيد اليوم</h2><div id="list"></div><div class="mail" id="mail" hidden></div></section>
+    <aside class="card"><h2>فتح وقفل المواعيد</h2>
+      <p class="hint" style="margin-bottom:8px">اضغط على ميعاد لقفله (الدكتور متأخر أو استراحة) أو فتحه تاني. المريض مش هيشوفه.</p>
+      <div class="slots" id="slots"></div>
+      <div class="acts" style="margin-top:12px"><button class="btn r" id="dayBtn" type="button"></button></div>
+      
+    </aside>
+  </div>
+</div></div>
+
+<dialog id="dlg"><h3>تعديل الميعاد</h3><p class="hint" id="dwho"></p>
+  <label class="hint" for="dd">اليوم</label><select id="dd" style="width:100%;font-family:inherit;font-size:16px;padding:9px;border-radius:10px;border:1.5px solid var(--bd);margin:4px 0 8px"></select>
+  <div class="slots" id="ds"></div><p class="err" id="de" hidden></p>
+  <div class="acts"><button class="btn" id="dok" type="button">حفظ</button><button class="btn o" id="dno" type="button">إلغاء</button></div></dialog>
+
+<script src="store.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},cur=null,br="all",edit=null,editT=null;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function open(){$("login").style.display="none";$("app").style.display="block";IB.sync().then(function(){init();setInterval(function(){IB.sync().then(render);},20000);IB.onchange(render);});}
+$("lf").addEventListener("submit",function(e){e.preventDefault();$("le").hidden=true;IB.login($("pw").value).then(function(ok){if(ok)open();else $("le").hidden=false;},function(){$("le").hidden=false;});});
+IB.resume().then(function(ok){if(ok)open();});
+function dayList(){var a=[],t=new Date();t.setHours(0,0,0,0);for(var i=0;i<14;i++){var d=new Date(t.getTime()+i*86400000);if(d.getDay()!==5)a.push(IB.dstr(d));}return a;}
+function bname(id){return IB.branch(id).name;}
+function init(){cur=dayList()[0];var s=$("brs");s.innerHTML="";var o=el("option","","كل الفروع");o.value="all";s.appendChild(o);IB.BRANCHES.forEach(function(b){var o=el("option","",b.name);o.value=b.id;s.appendChild(o);});
+ s.onchange=function(){br=s.value;render();};$("docn").textContent="الطبيب: "+IB.DOCTOR.name+" (افتراضي)";render();}
+function closedFor(db,s){return br==="all"?false:db.blockedDays.indexOf(br+"|"+s)>-1;}
+function render(){
+ var db=IB.load(),dl=$("days");dl.innerHTML="";
+ dayList().forEach(function(s,i){var d=IB.pdate(s),n=db.appts.filter(function(a){return a.date===s&&a.status==="active"&&(br==="all"||a.branch===br);}).length,cl=closedFor(db,s);
+  var b=el("button","dy"+(cl?" cl":""));b.type="button";b.setAttribute("aria-pressed",s===cur?"true":"false");
+  b.innerHTML="<b>"+(i===0?"النهاردة":IB.DOW[d.getDay()])+"</b>"+d.getDate()+" "+IB.MON[d.getMonth()]+"<i>"+(cl?"مقفول":n+" حجز")+"</i>";
+  b.onclick=function(){cur=s;render();};dl.appendChild(b);});
+ $("ttl").textContent="مواعيد "+IB.label(cur)+(br==="all"?" · كل الفروع":" · "+bname(br));
+ var L=$("list");L.innerHTML="";
+ var items=db.appts.filter(function(a){return a.date===cur&&(br==="all"||a.branch===br);}).sort(function(a,b){return a.time<b.time?-1:(a.time>b.time?1:0);});
+ if(closedFor(db,cur))L.appendChild(el("p","err","اليوم ده مقفول للحجز في الفرع ده."));
+ if(!items.length)L.appendChild(el("p","empty","مفيش حجوزات."));
+ items.forEach(function(a){
+  var c=el("div","ap"+(a.status!=="active"?" x":""));var t=el("div","t");
+  t.appendChild(el("span","tm",a.time+" – "+IB.hm(IB.mins(a.time)+a.dur)));
+  t.appendChild(el("span","badge "+(a.status==="active"?"a":"c"),a.status==="active"?"مؤكد في التقويم":"ملغي"));c.appendChild(t);
+  var d=el("div","d");d.appendChild(el("b","",a.name));d.appendChild(el("span",""," · "+a.phone+" · "+a.svcName+" ("+a.dur+" د) · "+bname(a.branch)+" · "+a.ref));c.appendChild(d);
+  var ac=el("div","acts");var wa=el("a","btn g","كلّمه على واتساب");wa.target="_blank";wa.rel="noopener";
+  var msg=a.status==="active"?"أهلاً "+a.name+"، معاك عيادة ابتسامة. بنأكد ميعادك: "+IB.label(a.date)+" الساعة "+a.time+" ("+a.svcName+"، "+bname(a.branch)+"). رد بـ نعم للتأكيد.":"أهلاً "+a.name+"، معاك عيادة ابتسامة. للأسف اتلغى ميعاد "+IB.label(a.date)+" الساعة "+a.time+". تحب نحجزلك ميعاد تاني؟";
+  wa.href=IB.waLink(a.phone,msg);ac.appendChild(wa);
+  if(a.status==="active"){
+   var ed=el("button","btn o","تعديل الميعاد");ed.type="button";ed.onclick=function(){openEdit(a);};ac.appendChild(ed);
+   var cn=el("button","btn r","إلغاء الحجز");cn.type="button";cn.onclick=function(){if(confirm("إلغاء حجز "+a.name+"؟")){IB.cancel(a.id);}};ac.appendChild(cn);}
+  c.appendChild(ac);L.appendChild(c);});
+ $("mail").hidden=true;
+ var S=$("slots");S.innerHTML="";var bb=$("dayBtn");
+ if(br==="all"){S.appendChild(el("p","hint","اختار فرع معين من القائمة فوق عشان تقفل أو تفتح مواعيد."));bb.hidden=true;}
+ else{bb.hidden=false;
+  IB.times(br).forEach(function(t){var stt=IB.slotState(db,br,cur,t);var b=el("button","sl"+(stt==="booked"?" bk":stt==="blocked"?" bl":""),t);b.type="button";
+   b.setAttribute("aria-label",t+(stt==="booked"?" محجوز":stt==="blocked"?" مقفول":" متاح"));
+   b.onclick=function(){if(stt==="booked")return;IB.toggleSlot(br,cur,t);};S.appendChild(b);});
+  var closed=closedFor(db,cur);bb.textContent=closed?"افتح اليوم ده للحجز":"اقفل اليوم كله (إجازة)";
+  bb.onclick=function(){IB.toggleDay(br,cur);};}
+}
+
+function openEdit(a){edit=a;editT=null;$("dwho").textContent=a.name+" · "+a.svcName+" · "+bname(a.branch)+" · حاليًا "+IB.label(a.date)+" "+a.time;
+ var dd=$("dd");dd.innerHTML="";dayList().forEach(function(s){var o=el("option","",IB.label(s));o.value=s;if(s===a.date)o.selected=true;dd.appendChild(o);});
+ dd.onchange=drawDs;drawDs();$("de").hidden=true;$("dlg").showModal();}
+function drawDs(){var db=IB.load(),D=$("ds");D.innerHTML="";var day=$("dd").value;
+ IB.times(edit.branch).forEach(function(t){var b=el("button","sl",t);b.type="button";b.disabled=!IB.fits(db,edit.branch,day,t,edit.id);
+  b.setAttribute("aria-pressed",editT===t?"true":"false");if(editT===t){b.style.background="#13808f";b.style.color="#fff";}
+  b.onclick=function(){editT=t;drawDs();};D.appendChild(b);});}
+$("dok").onclick=function(){if(!editT){$("de").textContent="اختار الوقت.";$("de").hidden=false;return;}var day=$("dd").value;
+ IB.resched(edit.id,day,editT).then(function(r){if(r&&r.ok===false)alert("الميعاد ده مش متاح.");});$("dlg").close();cur=day;render();};
+$("dno").onclick=function(){$("dlg").close();};
+})();
+</script></body></html>
