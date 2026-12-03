@@ -45,7 +45,7 @@ window.IB=(function(){
   function mut(o,local){if(local)local();if(onch)onch();return post(o).then(function(r){return sync().then(function(){return r;});},function(){return sync().then(function(){return {ok:false,error:"net"};});});}
   function add(o){return post({action:"book",branch:o.branch,svc:o.svc,date:o.date,time:o.time,name:o.name,phone:o.phone,nid:o.nid||""}).then(function(r){
     if(!r||!r.ok)return {error:r&&r.error||"server"};
-    return {id:r.id,ref:r.ref,branch:o.branch,svc:o.svc,svcName:r.svcName,dur:r.dur,price:r.price,date:o.date,time:o.time,name:o.name,phone:o.phone,status:"active"};
+    return {id:r.id,ref:r.ref,branch:o.branch,svc:o.svc,svcName:r.svcName,dur:r.dur,price:r.price,date:o.date,time:o.time,name:o.name,phone:o.phone,status:r.status||"active"};
   },function(){return {error:"net"};});}
   function cancel(id,keep){return mut({action:"cancel",id:id,keep:!!keep},function(){D.appts.forEach(function(a){if(a.id===id)a.status="cancelled";});});}
   function setStatus(id,st){return mut({action:"setStatus",id:id,status:st},function(){D.appts.forEach(function(a){if(a.id===id)a.status=st;});});}
@@ -59,7 +59,7 @@ window.IB=(function(){
     if(d.blockedSlots.indexOf(b+"|"+date+"@"+time)>-1)return "blocked";
     var m=mins(time),sl=branch(b).slot,pre=b+"|"+date+"@",R=d.blockedRanges||[];
     for(var q=0;q<R.length;q++){if(R[q].indexOf(pre)!==0)continue;var ft=R[q].slice(pre.length).split("-");if(m<mins(ft[1])&&m+sl>mins(ft[0]))return "blocked";}
-    for(var i=0;i<d.appts.length;i++){var a=d.appts[i];if(!(a.status==="active"||a.status==="arrived"||a.status==="done")||a.branch!==b||a.date!==date||a.id===ignoreId)continue;
+    for(var i=0;i<d.appts.length;i++){var a=d.appts[i];if(!(a.status==="active"||a.status==="pending"||a.status==="arrived"||a.status==="done")||a.branch!==b||a.date!==date||a.id===ignoreId)continue;
       var s=mins(a.time),e=s+Math.ceil(a.dur/sl)*sl;if(m<e&&m+sl>s)return "booked";}
     return "free";
   }

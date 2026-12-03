@@ -33,7 +33,9 @@ header b{font-size:18px}header a{color:#fff;font-size:14px}
 .ap .t{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .ap .tm{font-size:20px;font-weight:800;color:var(--d1);font-variant-numeric:tabular-nums}
 .badge{font-size:13px;border-radius:99px;padding:2px 10px;font-weight:700}
-.badge.a{background:#e3f4ea;color:var(--grn)}.badge.c{background:#fbeceb;color:var(--red)}
+.badge.a{background:#e3f4ea;color:var(--grn)}.badge.c{background:#fbeceb;color:var(--red)}.badge.p{background:#fff3d6;color:#8a5a00}
+.ptab{width:100%;border-collapse:collapse;font-size:15px}.ptab th,.ptab td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--bd)}.ptab tr.pr:hover{background:#f3f8f9;cursor:pointer}.ptab small{color:#5b6b7a}
+.poster{text-align:center;padding:30px}.poster h1{font-size:34px;margin:0 0 6px}.poster p{font-size:20px;margin:6px 0}
 .ap .d{font-size:15px;margin:4px 0 8px}.ap .d span{color:var(--mut)}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .acts .btn{padding:7px 14px;font-size:14px}
@@ -91,8 +93,8 @@ dialog{margin:auto;max-width:92vw}.rf select,#m_sv,#m_tm{color:#123;background:#
 <form id="lf"><label for="pw" class="hint">كلمة السر</label><input id="pw" type="password" autocomplete="off"><p class="err" id="le" role="alert" hidden>كلمة السر غلط.</p><button class="btn" type="submit" style="width:100%">دخول</button></form></div>
 
 <div id="app"><div class="w">
-  <div class="tabs" role="tablist"><button class="tab" id="t1" role="tab" type="button" aria-selected="true">الحجوزات</button><button class="tab" id="t2" role="tab" type="button" aria-selected="false">الإعدادات</button></div>
-  <div class="bar" id="nbar" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn o" id="alertBtn" type="button">🔔 فعّل التنبيهات والصوت</button><button class="btn o" id="seenBtn" type="button" hidden>تم قراءة الجديد</button><button class="btn o" id="prBtn" type="button">🖨 طباعة قائمة اليوم</button></div>
+  <div class="tabs" role="tablist"><button class="tab" id="t1" role="tab" type="button" aria-selected="true">الحجوزات</button><button class="tab" id="t3" role="tab" type="button" aria-selected="false">المرضى</button><button class="tab" id="t2" role="tab" type="button" aria-selected="false">الإعدادات</button></div>
+  <div class="bar" id="nbar" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn o" id="alertBtn" type="button">🔔 فعّل التنبيهات والصوت</button><button class="btn o" id="seenBtn" type="button" hidden>تم قراءة الجديد</button><button class="btn o" id="prBtn" type="button">🖨 طباعة قائمة اليوم</button><button class="btn o" id="qrBtn" type="button">▦ ملصق QR للحجز</button></div>
 
   <div id="p1">
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px"><label for="brs" style="font-weight:700">الفرع:</label><select id="brs" style="font-family:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--bd);background:#fff"></select><span class="hint" id="docn"></span></div>
@@ -112,7 +114,8 @@ dialog{margin:auto;max-width:92vw}.rf select,#m_sv,#m_tm{color:#123;background:#
     </aside>
   </div></div>
 
-  <div id="p2" hidden>
+  <div id="p3" hidden><section class="card"><h2>قائمة المرضى</h2><p class="hint">كل المرضى اللي حجزوا (مجمّعين بالموبايل). دوس على مريض تشوف تاريخ حجوزاته.</p><input id="pq" type="search" placeholder="ابحث بالاسم أو الموبايل" aria-label="بحث في المرضى" style="width:100%;font-family:inherit;font-size:16px;padding:10px;border-radius:10px;border:1.5px solid var(--bd);margin:8px 0"><div style="overflow-x:auto"><table class="ptab"><thead><tr><th>الاسم</th><th>الموبايل</th><th>زيارات</th><th>الميعاد الجاي</th><th>لم يحضر</th></tr></thead><tbody id="ptb"></tbody></table></div><p class="hint" id="pe" hidden>لا يوجد مرضى بعد.</p></section><section class="card" id="phist" hidden style="margin-top:14px"><h2 id="phn"></h2><div id="phl"></div></section></div>
+<div id="p2" hidden>
     <div class="bar" style="align-items:center"><label for="sb" style="font-weight:700">الفرع:</label><select id="sb"></select></div>
     <div class="sgrid">
       <section class="card"><h2>بيانات الفرع والدكتور</h2>
@@ -136,7 +139,8 @@ dialog{margin:auto;max-width:92vw}.rf select,#m_sv,#m_tm{color:#123;background:#
         <label class="fld"><span>أقل وقت قبل الميعاد (ساعات)</span><input id="ru_h" type="number" min="0" max="72"></label>
         <label class="fld"><span>أقصى مدة حجز مقدم (أيام)</span><input id="ru_d" type="number" min="1" max="180"></label>
         <label class="fld"><span>أقصى حجوزات نشطة للرقم الواحد</span><input id="ru_p" type="number" min="1" max="20"></label>
-        <p class="hint">الحجز اليدوي من الأدمن مش بيتقيد بالحد الأدنى للوقت.</p></section></div>
+        <label class="fld" style="flex-direction:row;align-items:center;gap:10px"><input id="ru_a" type="checkbox" style="width:22px;height:22px"><span>الحجز يحتاج موافقة الدكتور (الميعاد بيتحجز مؤقتًا لحد ما توافق)</span></label>
+        <p class="hint">الحجز اليدوي من الأدمن مش بيتقيد بالحد الأدنى للوقت ولا بالموافقة.</p></section></div>
     <div class="sgrid" style="margin-top:16px">
       <section class="card"><h2>إجازة أو إغلاق أيام</h2>
         <p class="hint" style="margin-bottom:8px">اقفل يوم أو فترة (إجازة، سفر، عيد). المريض مش هيقدر يحجز فيها. الحجوزات الموجودة بتفضل ظاهرة ليك.</p>
@@ -153,6 +157,7 @@ dialog{margin:auto;max-width:92vw}.rf select,#m_sv,#m_tm{color:#123;background:#
 
 <div id="pr"></div><div id="toast" hidden role="status"></div>
 <dialog id="kdlg"><h3 id="kq"></h3><p class="hint">إيه اللي يحصل في الميعاد بعد الإلغاء؟</p><div class="acts" style="margin-top:14px;flex-direction:column;align-items:stretch"><button class="btn" id="kopen" type="button">إلغاء وافتح الميعاد للحجز تاني</button><button class="btn r" id="kkeep" type="button">إلغاء وسيب الميعاد مقفول (الدكتور مش موجود)</button><button class="btn o" id="kno" type="button">رجوع</button></div></dialog>
+<dialog id="qdlg"><div class="poster" id="qpost"></div><div class="acts" style="justify-content:center"><button class="btn" id="qprint" type="button">🖨 اطبع الملصق</button><button class="btn o" id="qclose" type="button">إغلاق</button></div></dialog>
 <dialog id="cdlg"><h3 id="cq"></h3><div class="acts" style="margin-top:14px"><button class="btn r" id="cyes" type="button">تأكيد</button><button class="btn o" id="cno" type="button">رجوع</button></div></dialog>
 
 <dialog id="dlg"><h3>تعديل الميعاد</h3><p class="hint" id="dwho"></p>
@@ -161,7 +166,8 @@ dialog{margin:auto;max-width:92vw}.rf select,#m_sv,#m_tm{color:#123;background:#
   <div class="slots" id="ds"></div><p class="err" id="de" hidden></p>
   <div class="acts"><button class="btn" id="dok" type="button">حفظ</button><button class="btn o" id="dno" type="button">إلغاء</button></div></dialog>
 
-<script src="store.js?v=10"></script>
+<script src="qrcode.js?v=1"></script>
+<script src="store.js?v=12"></script>
 <script>
 (function(){
 var snap=null,aCtx=null,notifOn=false,$=function(i){return document.getElementById(i);},cur=null,br="all",edit=null,editT=null,draft=null,sbr=null,started=false;
@@ -175,16 +181,16 @@ function dayList(){var a=[],t=new Date();t.setHours(0,0,0,0);var td=IB.dstr(t);
  for(var i=0;i<21;i++){var d=IB.dstr(new Date(t.getTime()+i*86400000));var any=brs().some(function(b){return (br==="all"||b.id===br)&&IB.isOpen(b.id,d);});if(any&&a.length<14)a.push(d);}
  IB.load().appts.forEach(function(x){if(x.date>=td&&a.indexOf(x.date)<0&&(br==="all"||x.branch===br))a.push(x.date);});a.sort();return a;}
 function bname(id){return IB.branch(id).name;}
-function init(){var td0=IB.dstr(new Date()),fa=IB.load().appts.filter(function(x){return x.status==="active"&&x.date>=td0;}).map(function(x){return x.date;}).sort()[0];cur=fa||dayList()[0];
+function init(){var td0=IB.dstr(new Date()),fa=IB.load().appts.filter(function(x){return (x.status==="active"||x.status==="pending")&&x.date>=td0;}).map(function(x){return x.date;}).sort()[0];cur=fa||dayList()[0];
  var s=$("brs");s.innerHTML="";var o=el("option","","كل الفروع");o.value="all";s.appendChild(o);brs().forEach(function(b){var o=el("option","",b.name);o.value=b.id;s.appendChild(o);});
  s.onchange=function(){br=s.value;render();};
  $("stf").onchange=render;$("q").oninput=render;
  $("alertBtn").onclick=function(){beep();if(window.Notification&&Notification.permission!=="denied"){Notification.requestPermission().then(function(p){notifOn=p==="granted";$("alertBtn").textContent=notifOn?"🔔 التنبيهات شغالة":"🔔 الصوت شغال (إشعار المتصفح مرفوض)";});}else{$("alertBtn").textContent="🔔 الصوت شغال";}toast("الصوت والتنبيه شغالين طول ما الصفحة مفتوحة");};
  $("seenBtn").onclick=function(){IB.markSeen().then(render);};$("prBtn").onclick=function(){window.print();};
- $("t1").onclick=function(){tab(1);};$("t2").onclick=function(){tab(2);};
+ $("t1").onclick=function(){tab(1);};$("t2").onclick=function(){tab(2);};$("t3").onclick=function(){tab(3);};$("pq").oninput=drawPatients;$("qrBtn").onclick=showPoster;$("qclose").onclick=function(){$("qdlg").close();};$("qprint").onclick=function(){$("pr").innerHTML="";$("pr").appendChild($("qpost").cloneNode(true));window.print();};
  render();}
-function tab(n){$("p1").hidden=n!==1;$("p2").hidden=n!==2;$("t1").setAttribute("aria-selected",n===1);$("t2").setAttribute("aria-selected",n===2);
- if(n===2){if(!draft)draft=IB.cfgCopy();setupSettings();}else render();}
+function tab(n){$("p1").hidden=n!==1;$("p2").hidden=n!==2;$("p3").hidden=n!==3;$("t1").setAttribute("aria-selected",n===1);$("t2").setAttribute("aria-selected",n===2);$("t3").setAttribute("aria-selected",n===3);
+ if(n===3){drawPatients();}else if(n===2){if(!draft)draft=IB.cfgCopy();setupSettings();}else render();}
 function closedFor(db,s){return br==="all"?false:db.blockedDays.indexOf(br+"|"+s)>-1;}
 function match(a,q){if(!q)return true;q=q.toLowerCase();return (a.name+" "+a.phone+" "+a.ref).toLowerCase().indexOf(q)>-1;}
 function render(){
@@ -201,22 +207,23 @@ function render(){
   items=db.appts.filter(function(a){return a.date===cur&&pass(a);}).sort(function(a,b){return a.time<b.time?-1:(a.time>b.time?1:0);});
   if(closedFor(db,cur))L.appendChild(el("p","err","اليوم ده مقفول للحجز في الفرع ده."));}
  if(!items.length)L.appendChild(el("p","empty",q?"مفيش نتيجة.":(sf==="cancelled"?"مفيش حجوزات ملغية.":"مفيش حجوزات.")));
- var SEEN=db.seen||0,STT={active:"محجوز",arrived:"وصل",done:"خلص",noshow:"لم يحضر",cancelled:"ملغي"};
+ var SEEN=db.seen||0,STT={pending:"مستني موافقة",active:"محجوز",arrived:"وصل",done:"خلص",noshow:"لم يحضر",cancelled:"ملغي"};
  items.forEach(function(a,ix){
   var c=el("div","ap"+(a.status==="cancelled"||a.status==="noshow"?" x":""));
   if(q)c.appendChild(el("div","dt",IB.label(a.date)));
   var t=el("div","t");
   t.appendChild(el("span","tm",(q?"":(ix+1)+". ")+a.time+" – "+IB.hm(IB.mins(a.time)+a.dur)));
-  t.appendChild(el("span","badge "+(a.status==="cancelled"?"c":"a"),STT[a.status]||a.status));
+  t.appendChild(el("span","badge "+(a.status==="cancelled"?"c":a.status==="pending"?"p":"a"),STT[a.status]||a.status));
   if((a.updated||a.created)>SEEN){var ev=a.evt==="cancelled"?"إلغاء جديد":a.evt==="rescheduled"?"تعديل جديد":"جديد";t.appendChild(el("span","nw",ev));}
   c.appendChild(t);
   var d=el("div","d");d.appendChild(el("b","",a.name));d.appendChild(el("span",""," · "+a.phone+" · "+a.svcName+" ("+a.dur+" د) · "+bname(a.branch)+" · "+a.ref));
   if(a.nid)d.appendChild(el("div","nidl","الرقم القومي: "+a.nid));c.appendChild(d);
-  if(a.status!=="cancelled"){var sb=el("div","sts");[["active","محجوز"],["arrived","وصل"],["done","خلص"],["noshow","لم يحضر"]].forEach(function(p){var bt=el("button","",p[1]);bt.type="button";bt.setAttribute("aria-pressed",a.status===p[0]?"true":"false");bt.onclick=function(){IB.setStatus(a.id,p[0]);};sb.appendChild(bt);});c.appendChild(sb);}
+  if(a.status!=="cancelled"){var sb=el("div","sts");(a.status==="pending"?[["pending","مستني موافقة"]]:[]).concat([["active","محجوز"],["arrived","وصل"],["done","خلص"],["noshow","لم يحضر"]]).forEach(function(p){var bt=el("button","",p[1]);bt.type="button";bt.setAttribute("aria-pressed",a.status===p[0]?"true":"false");bt.onclick=function(){IB.setStatus(a.id,p[0]);};sb.appendChild(bt);});c.appendChild(sb);}
   var ac=el("div","acts");var wa=el("a","btn g","كلّمه على واتساب");wa.target="_blank";wa.rel="noopener";
   var msg=a.status!=="cancelled"?"أهلاً "+a.name+"، معاك عيادة ابتسامة. بنأكد ميعادك: "+IB.label(a.date)+" الساعة "+a.time+" ("+a.svcName+"، "+bname(a.branch)+"). رد بـ نعم للتأكيد.":"أهلاً "+a.name+"، معاك عيادة ابتسامة. للأسف اتلغى ميعاد "+IB.label(a.date)+" الساعة "+a.time+". تحب نحجزلك ميعاد تاني؟";
   wa.href=IB.waLink(a.phone,msg);ac.appendChild(wa);
-  if(a.status==="active"||a.status==="arrived"){
+  if(a.status==="pending"){var ap=el("button","btn","✔ وافق على الحجز");ap.type="button";ap.onclick=function(){IB.setStatus(a.id,"active");};ac.appendChild(ap);}
+  if(a.status==="pending"||a.status==="active"||a.status==="arrived"){
    var ed=el("button","btn o","تعديل الميعاد");ed.type="button";ed.onclick=function(){openEdit(a);};ac.appendChild(ed);
    var cn=el("button","btn r","إلغاء الحجز");cn.type="button";cn.onclick=function(){$("kq").textContent="إلغاء حجز "+a.name+" يوم "+IB.label(a.date)+" الساعة "+a.time+"؟";$("kdlg").showModal();
     $("kopen").onclick=function(){$("kdlg").close();IB.cancel(a.id,false);};$("kkeep").onclick=function(){$("kdlg").close();IB.cancel(a.id,true);};$("kno").onclick=function(){$("kdlg").close();};};ac.appendChild(cn);}
@@ -225,6 +232,20 @@ function render(){
 
  drawSlots(db);
 }
+
+function drawPatients(){var db=IB.load(),q=($("pq").value||"").toLowerCase().trim(),td=IB.dstr(new Date()),M={};
+ db.appts.forEach(function(a){var k=a.phone;if(!M[k])M[k]={name:a.name,phone:a.phone,n:0,ns:0,next:null,list:[]};var p=M[k];p.list.push(a);if(a.status==="cancelled")return;p.n++;if(a.status==="noshow")p.ns++;if(a.date>=td&&(a.status==="active"||a.status==="pending")){var w=a.date+" "+a.time;if(!p.next||w<p.next.w)p.next={w:w,a:a};}});
+ var arr=Object.keys(M).map(function(k){return M[k];}).filter(function(p){return !q||(p.name+" "+p.phone).toLowerCase().indexOf(q)>-1;}).sort(function(x,y){return y.n-x.n;});
+ var tb=$("ptb");tb.innerHTML="";$("pe").hidden=arr.length>0;
+ arr.forEach(function(p){var r=el("tr","pr");r.tabIndex=0;[p.name,p.phone,p.n,p.next?IB.label(p.next.a.date)+" "+p.next.a.time:"-",p.ns||0].forEach(function(v){r.appendChild(el("td","",String(v)));});
+  var go=function(){showHist(p);};r.onclick=go;r.onkeydown=function(e){if(e.key==="Enter")go();};tb.appendChild(r);});}
+function showHist(p){$("phist").hidden=false;$("phn").textContent="تاريخ "+p.name+" ("+p.phone+")";var L=$("phl");L.innerHTML="";var STT={pending:"مستني موافقة",active:"محجوز",arrived:"وصل",done:"خلص",noshow:"لم يحضر",cancelled:"ملغي"};
+ p.list.slice().sort(function(a,b){return (b.date+b.time)<(a.date+a.time)?-1:1;}).forEach(function(a){L.appendChild(el("div","",IB.label(a.date)+" "+a.time+" · "+a.svcName+" · "+bname(a.branch)+" · "+(STT[a.status]||a.status)+" · "+a.ref));});
+ $("phist").scrollIntoView({block:"nearest"});}
+function showPoster(){var url=new URL("book.html",location.href).href,q=qrcode(0,"M");q.addData(url);q.make();
+ var P=$("qpost");P.innerHTML="";var b=brs()[0];P.appendChild(el("h1","","عيادة ابتسامة للأسنان"));P.appendChild(el("p","","امسح الكود بكاميرا الموبايل واحجز ميعادك"));
+ var box=el("div","");box.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});var sv=box.firstChild;sv.setAttribute("width","280");sv.setAttribute("height","280");sv.setAttribute("role","img");sv.setAttribute("aria-label","كود QR لصفحة الحجز");P.appendChild(box);
+ P.appendChild(el("p","hint",url.replace(/^https?:\/\//,"")));$("qdlg").showModal();}
 function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true;},6000);}
 function beep(){try{aCtx=aCtx||new (window.AudioContext||window.webkitAudioContext)();var o=aCtx.createOscillator(),g=aCtx.createGain();o.connect(g);g.connect(aCtx.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(aCtx.currentTime+.18);var o2=aCtx.createOscillator();o2.connect(g);o2.frequency.value=1175;o2.start(aCtx.currentTime+.22);o2.stop(aCtx.currentTime+.42);}catch(e){}}
 function unseen(){var db=IB.load(),S=db.seen||0;return db.appts.filter(function(a){return (a.updated||a.created)>S;});}
@@ -235,7 +256,7 @@ function alerts(){var db=IB.load(),cur2={};db.appts.forEach(function(a){cur2[a.i
    toast("🔔 "+txt);beep();if(notifOn){try{new Notification("عيادة ابتسامة",{body:txt});}catch(e){}}}}
  snap=cur2;badge();}
 function drawPrint(items,q){var P=$("pr"),h=q?"نتائج البحث":"قائمة حجوزات "+IB.label(cur)+(br==="all"?" · كل الفروع":" · "+bname(br));
- var rows=items.filter(function(a){return a.status!=="cancelled";}),STT={active:"محجوز",arrived:"وصل",done:"خلص",noshow:"لم يحضر"};
+ var rows=items.filter(function(a){return a.status!=="cancelled";}),STT={pending:"مستني موافقة",active:"محجوز",arrived:"وصل",done:"خلص",noshow:"لم يحضر"};
  var t='<h2></h2><table><thead><tr><th>#</th><th>الوقت</th><th>الاسم</th><th>الموبايل</th><th>الرقم القومي</th><th>الفرع</th><th>الخدمة</th><th>الحالة</th></tr></thead><tbody></tbody></table>';P.innerHTML=t;P.firstChild.textContent=h;var tb=P.querySelector("tbody");
  rows.forEach(function(a,i){var r=document.createElement("tr");[i+1,(q?a.date+" ":"")+a.time,a.name,a.phone,a.nid||"-",bname(a.branch),a.svcName,STT[a.status]||a.status].forEach(function(v){var d=document.createElement("td");d.textContent=v;r.appendChild(d);});tb.appendChild(r);});
  if(!rows.length){var r=document.createElement("tr"),d=document.createElement("td");d.colSpan=8;d.textContent="مفيش حجوزات.";r.appendChild(d);tb.appendChild(r);}}
@@ -260,7 +281,7 @@ function drawSlots(db){
  $("rbox").hidden=!(open&&!closed);
  $("r_go").onclick=function(){var f=$("r_from").value,t=$("r_to").value,m=$("r_msg");m.style.color="#b3261e";
   if(!f||!t||t<=f){m.textContent="اكتب وقت بداية قبل وقت النهاية.";return;}
-  var n=IB.load().appts.filter(function(a){return a.status==="active"&&a.branch===br&&a.date===cur&&IB.mins(a.time)<IB.mins(t)&&IB.mins(a.time)+a.dur>IB.mins(f);}).length;
+  var n=IB.load().appts.filter(function(a){return (a.status==="active"||a.status==="pending")&&a.branch===br&&a.date===cur&&IB.mins(a.time)<IB.mins(t)&&IB.mins(a.time)+a.dur>IB.mins(f);}).length;
   var go=function(){IB.blockTime(br,cur,f,t,$("r_note").value).then(function(r){if(r&&r.ok){m.style.color="#0a7a45";m.textContent="اتقفلت الفترة ✓";$("r_note").value="";render();}else{m.textContent="حصلت مشكلة، جرب تاني.";}});};
   if(n)ask("في "+n+" حجز مؤكد جوه الفترة دي. هيفضلوا موجودين ولازم تغيّرهم أو تكلم المرضى. تكمل؟").then(function(y){if(y)go();});else go();};
  bb.textContent=closed?"افتح اليوم ده للحجز":"اقفل اليوم كله (إجازة)";
@@ -294,19 +315,19 @@ function wireSettings(){
  bind("f_name",function(v){draft.branches[sbr].name=v;});bind("f_addr",function(v){draft.branches[sbr].addr=v;});
  bind("f_dn",function(v){draft.branches[sbr].doctor.name=v;});bind("f_dt",function(v){draft.branches[sbr].doctor.title=v;});
  bind("f_nt",function(v){draft.branches[sbr].notify=v.trim();});
- bind("ru_h",function(v){draft.rules.minHours=+v;});bind("ru_d",function(v){draft.rules.maxDays=+v;});bind("ru_p",function(v){draft.rules.perPhone=+v;});
+ bind("ru_h",function(v){draft.rules.minHours=+v;});bind("ru_d",function(v){draft.rules.maxDays=+v;});bind("ru_p",function(v){draft.rules.perPhone=+v;});$("ru_a").onchange=function(){draft.rules.approval=this.checked;};
  bind("f_ph",function(v){draft.branches[sbr].doctor.photo=v.trim();prev();});
  $("f_slot").onchange=function(){draft.branches[sbr].slot=+$("f_slot").value;$("smsg").textContent="";};
  $("cpy").onclick=function(){var d=draft.branches[sbr].days,f=null;d.forEach(function(x){if(x.on&&!f)f=x;});if(!f)return;d.forEach(function(x){if(x.on){x.periods=JSON.parse(JSON.stringify(f.periods));}});drawDays();};
  $("save").onclick=save;
  $("h_go").onclick=function(){var from=$("h_from").value,to=$("h_to").value||from,m=$("hmsg");m.className="err";
   if(!from){m.textContent="اختار اليوم.";return;}if(to<from){m.textContent="تاريخ النهاية قبل البداية.";return;}
-  var n=IB.load().appts.filter(function(a){return a.status==="active"&&a.date>=from&&a.date<=to&&($("h_br").value==="all"||a.branch===$("h_br").value);}).length;
+  var n=IB.load().appts.filter(function(a){return (a.status==="active"||a.status==="pending")&&a.date>=from&&a.date<=to&&($("h_br").value==="all"||a.branch===$("h_br").value);}).length;
   var go=function(){IB.blockRange($("h_br").value,from,to,$("h_note").value).then(function(r){if(r&&r.ok){m.className="ok";m.textContent="اتقفل ("+r.added+" يوم).";$("h_note").value="";drawBlocked();}else{m.className="err";m.textContent=r&&r.error==="date"?"التاريخ مش صحيح.":"حصلت مشكلة، جرب تاني.";}});};
   if(n)ask("في "+n+" حجز مؤكد في الفترة دي. هيفضلوا موجودين ولازم تلغيهم أو تكلم المرضى بنفسك. تكمل القفل؟").then(function(y){if(y)go();});else go();};
 }
 function prev(){var p=$("pv"),u=draft.branches[sbr].doctor.photo;if(/^https:\/\//.test(u)){p.src=u;p.hidden=false;p.onerror=function(){p.hidden=true;};}else p.hidden=true;}
-function drawBranch(){if(!draft.rules)draft.rules={minHours:2,maxDays:60,perPhone:3};$("ru_h").value=draft.rules.minHours;$("ru_d").value=draft.rules.maxDays;$("ru_p").value=draft.rules.perPhone;var b=draft.branches[sbr];$("f_name").value=b.name;$("f_addr").value=b.addr;$("f_dn").value=b.doctor.name;$("f_dt").value=b.doctor.title;$("f_ph").value=b.doctor.photo||"";$("f_nt").value=b.notify||"";$("f_slot").value=String(b.slot);prev();drawDays();}
+function drawBranch(){if(!draft.rules)draft.rules={minHours:2,maxDays:60,perPhone:3};$("ru_h").value=draft.rules.minHours;$("ru_d").value=draft.rules.maxDays;$("ru_p").value=draft.rules.perPhone;$("ru_a").checked=draft.rules.approval===true;var b=draft.branches[sbr];$("f_name").value=b.name;$("f_addr").value=b.addr;$("f_dn").value=b.doctor.name;$("f_dt").value=b.doctor.title;$("f_ph").value=b.doctor.photo||"";$("f_nt").value=b.notify||"";$("f_slot").value=String(b.slot);prev();drawDays();}
 function drawDays(){var D=$("dr");D.innerHTML="";var b=draft.branches[sbr];
  [0,1,2,3,4,5,6].forEach(function(i){var d=b.days[i],r=el("div","dr"+(d.on?"":" off"));
   var l=el("label","on");var c=el("input");c.type="checkbox";c.checked=d.on;c.setAttribute("aria-label","شغّال "+IB.DOW[i]);l.appendChild(c);l.appendChild(el("span","",IB.DOW[i]));r.appendChild(l);

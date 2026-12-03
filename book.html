@@ -118,7 +118,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible{out
     <div class="note">نسخة تجريبية: بتقبل بيانات وهمية بس (الاسم والرقم التجريبي). مفيش حد هيتواصل معاك، ومفيش واتساب. الغرض إنك تجرب الحجز بنفسك. <a href="admin.html">شوف شاشة العيادة (تجريبية)</a></div>
 
     <div class="done" id="done">
-      <h3>تم تسجيل طلب الحجز</h3>
+      <h3 id="doneH">تم تسجيل طلب الحجز</h3>
       <div>رقم الحجز: <span class="ref" id="ref">—</span></div>
       <p id="doneTxt" style="font-size:15px;color:#1b2a41;margin-top:6px"></p>
       <div class="acts">
@@ -148,7 +148,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible{out
 
 <footer><b>عيادة ابتسامة للأسنان</b><br>المعادي، القاهرة · <a href="index.html">الصفحة الرئيسية</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a><br>نموذج توضيحي: الأسماء والأسعار والمواعيد افتراضية.</footer>
 
-<script src="store.js?v=11"></script>
+<script src="store.js?v=12"></script>
 <script>
 (function(){
   var WA="201000000000",$=function(i){return document.getElementById(i);};
@@ -202,7 +202,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible{out
     if(rec.error){if(rec.error==="notice"){show("الميعاد ده قريب أوي، اختار وقت بعده أو كلّم العيادة.");}else if(rec.error==="demo"){show("ده نموذج تجريبي: بيانات وهمية بس.");}else if(rec.error==="taken"){show("الميعاد ده اتحجز، اختار وقت تاني.");IB.sync().then(buildSlots);}else if(rec.error==="limit"){show("عندك حجوزات كتير على الرقم ده. كلّم العيادة.");}else if(rec.error==="rate"){show("محاولات كتير في وقت قصير. جرّب بعد شوية.");}else if(rec.error==="net"){show("مفيش اتصال. جرّب تاني.");}else{show("حصلت مشكلة. جرّب تاني.");}return;}
     var b=IB.branch(rec.branch),dayTxt=IB.label(rec.date);
     $("ref").textContent=rec.ref;
-    $("doneTxt").textContent="تجربة ناجحة: "+rec.svcName+" — "+b.name+" — "+dayTxt+" الساعة "+rec.time+". ده حجز تجريبي، مفيش حد هيتواصل معاك. العيادة الحقيقية بتشوفه فورًا في شاشتها وبيوصلها إيميل.";
+    if(rec.status==="pending")$("doneH").textContent="تم إرسال طلب الحجز، مستني موافقة الدكتور";$("doneTxt").textContent="تجربة ناجحة: "+rec.svcName+" — "+b.name+" — "+dayTxt+" الساعة "+rec.time+". ده حجز تجريبي، مفيش حد هيتواصل معاك. العيادة الحقيقية بتشوفه فورًا في شاشتها وبيوصلها إيميل.";
     var msg="السلام عليكم، عايز أحجز: "+rec.svcName+" — "+b.name+" — يوم "+dayTxt+" الساعة "+rec.time+" — الاسم: "+name+" — الموبايل: "+phone+" — رقم الحجز: "+rec.ref;
     var p=rec.date.split("-"),hm=rec.time.split(":");
     var s0=new Date(+p[0],+p[1]-1,+p[2],+hm[0],+hm[1]),en=new Date(s0.getTime()+rec.dur*60000);
